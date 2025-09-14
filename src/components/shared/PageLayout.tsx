@@ -2,6 +2,7 @@ import { Box, Heading, Text, useDisclosure, useBreakpointValue } from '@chakra-u
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import Sidebar from './Sidebar';
+import MobileNav from './MobileNav';
 
 interface PageLayoutProps {
   children: ReactNode;
@@ -22,6 +23,7 @@ const PageLayout = ({ children, title, description }: PageLayoutProps) => {
 
   return (
     <Box display="flex" minH="100vh" overflow="hidden" position="relative">
+      <MobileNav onToggleSidebar={onToggle} />
       <Sidebar isOpen={isOpen} onToggle={onToggle} />
       
       <Box 
@@ -30,6 +32,7 @@ const PageLayout = ({ children, title, description }: PageLayoutProps) => {
         ml={{ base: 0, lg: '280px' }}
         width={{ base: '100%', lg: 'calc(100% - 280px)' }}
         transition="margin 0.3s ease"
+        pt={{ base: '60px', lg: 0 }}
       >
         <Box 
           py={{ base: 4, md: 6 }} 

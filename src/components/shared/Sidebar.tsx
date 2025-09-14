@@ -39,6 +39,9 @@ const Sidebar = ({ isOpen, onToggle }: SidebarProps) => {
   const location = useLocation();
   const { isAuthenticated, disconnect } = useAuth();
   const toast = useToast();
+  const btnRef = useRef(null);
+  const isMobile = useBreakpointValue({ base: true, lg: false });
+  const toast = useToast();
 
   const handleDisconnect = async () => {
     try {
